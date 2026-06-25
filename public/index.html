@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact Directory</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="form-panel">
+        <h2>Contact Form</h2>
+        <form id="contactForm">
+          <div class="row"><label>Name</label><input name="name" required /></div>
+          <div class="row"><label>Phone</label><input name="phone" /></div>
+
+          <div class="row"><label>Age</label><input name="age" type="number" min="0" /></div>
+          <div class="row"><label>DOB</label><input name="dob" type="date" /></div>
+          <div class="row"><label>Nationality</label><input name="nationality" /></div>
+          <div class="row"><label>Blood Group</label><input name="bloodGroup" /></div>
+          <div class="row"><label>Address</label><input name="address" /></div>
+          <div class="row"><label>Marital Status</label><input name="maritalStatus" /></div>
+          <div class="row"><label>Hobby</label><input name="hobby" /></div>
+
+          <div class="section-header"><h3>Education</h3></div>
+          <div class="row"><label>Degree</label><input name="educationDegree" /></div>
+          <div class="row"><label>Passing Year</label><input name="educationPassingYear" type="number" min="1900" /></div>
+          <div class="row"><label>Institute</label><input name="educationInstitute" /></div>
+          <div class="row"><label>Result</label><input name="educationResult" /></div>
+
+          <div class="actions">
+            <button id="insertBtn" type="button">Insert</button>
+            <button id="updateBtn" type="button" disabled>Update</button>
+            <button id="clearBtn" type="button">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="list-panel">
+        <section class="table-section">
+          <h2>Users</h2>
+          <input id="userSearch" placeholder="Search by name or phone" />
+          <input id="searchResultSearch" placeholder="Search user" />
+          <button id="searchBtn">Search</button>
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section class="table-section">
+          <h2>User Info</h2>
+          <table id="userinfoTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>DOB</th>
+                <th>Nationality</th>
+                <th>Blood Group</th>
+                <th>Address</th>
+                <th>Marital Status</th>
+                <th>Hobby</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section class="table-section">
+          <h2>Education</h2>
+          <div class="row education-filter-row">
+            <input id="educationSearch" placeholder="Search education by user name" />
+            <button id="educationViewBtn" type="button">View</button>
+          </div>
+          <table id="educationTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Degree</th>
+                <th>Passing Year</th>
+                <th>Institute</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section class="table-section">
+          <h2>Audit Log</h2>
+          <table id="auditTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section class="table-section">
+          <h2>Search Result</h2>
+          <table id="searchResultTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Age</th>
+                <th>DOB</th>
+                <th>Nationality</th>
+                <th>Blood Group</th>
+                <th>Address</th>
+                <th>Marital Status</th>
+                <th>Hobby</th>
+                <th>Degree</th>
+                <th>Passing Year</th>
+                <th>Institute</th>
+                <th>Result</th>
+                <th>Action</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

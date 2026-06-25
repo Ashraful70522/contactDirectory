@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int         @id @default(autoincrement())
+
+  name       String
+  phone      String?
+
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  userInfo   UserInfo?
+  educations Education[]
+  auditLogs  AuditLog[]
+
+  @@map("user")
+}
+
+model UserInfo {
+  id            Int       @id @default(autoincrement())
+
+  age           Int?
+  dob           DateTime?
+  nationality   String?
+  bloodGroup    String?
+  address       String?
+  maritalStatus String?
+  hobby         String?
+
+  userId        Int       @unique
+  user          User      @relation(fields: [userId], references: [id])
+
+  @@map("user_info")
+}
+
+model Education {
+  id          Int      @id @default(autoincrement())
+
+  degree      String?
+  passingYear String?
+  institute   String?
+  result      String?
+
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+
+  @@map("education")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+
+  userId     Int
+  userName   String
+
+  action     String
+  details    String?
+
+  createdAt  DateTime @default(now())
+
+  user       User @relation(fields: [userId], references: [id])
+
+  @@map("audit_log")
+}
