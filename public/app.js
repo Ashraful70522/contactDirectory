@@ -23,6 +23,9 @@ let searchResults = [];
 async function loadUsers() {
   const res = await fetch(base, { cache: 'no-store' });
   loadedUsers = await res.json();
+
+  console.log('LOADED USERS:', loadedUsers);
+
   renderAllTables();
 }
 
@@ -333,3 +336,4 @@ searchBtn.addEventListener('click', () => {
   renderSearchResultTable(searchResults);
 });
 loadUsers();
+console.log("New_Feather");
